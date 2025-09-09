@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rakibul — Portfolio</title>
+  <meta name="description" content="Simple portfolio built with HTML, CSS and JS" />
+  <style>
+    :root{
+      --bg:#0f1724; /* dark */
+      --card:#0b1220;
+      --text:#E6EEF3;
+      --muted:#9FB0BD;
+      --accent:#06B6D4;
+      --glass: rgba(255,255,255,0.04);
+      --radius:14px;
+      --maxw:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;padding:20px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:linear-gradient(180deg,#071022 0%, #071524 60%);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;justify-content:center;
+    }
+    .wrap{width:100%;max-width:var(--maxw)}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+    .brand{display:flex;gap:14px;align-items:center}
+    .avatar{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#60A5FA);display:flex;align-items:center;justify-content:center;font-weight:700;color:#022;box-shadow:0 6px 18px rgba(6,182,212,0.12)}
+    h1{margin:0;font-size:18px}
+    p.lead{margin:0;color:var(--muted);font-size:13px}
+
+    nav{display:flex;gap:10px}
+    nav a{color:var(--muted);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:10px}
+    nav a:hover{background:var(--glass);color:var(--text)}
+
+    main{display:grid;grid-template-columns:1fr 360px;gap:24px}
+
+    /* Hero card */
+    .hero{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:26px;border-radius:var(--radius);box-shadow:0 6px 20px rgba(2,6,23,0.6)}
+    .hero h2{margin:0 0 6px 0;font-size:26px}
+    .hero p{margin:0 0 14px 0;color:var(--muted)}
+    .cta{display:flex;gap:12px}
+    .btn{background:var(--accent);color:#022;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:600}
+    .ghost{border:1px solid rgba(255,255,255,0.06);padding:10px 14px;border-radius:10px;color:var(--muted);text-decoration:none}
+
+    /* Projects */
+    .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:16px}
+    .card{background:var(--card);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .proj-title{font-weight:700;margin:0 0 6px 0}
+    .proj-desc{margin:0;color:var(--muted);font-size:13px}
+    .tags{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+    .tag{font-size:12px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.02);color:var(--muted)}
+
+    /* Sidebar */
+    aside{position:sticky;top:20px;height:max-content}
+    .card-lg{padding:18px}
+    .about p{color:var(--muted);font-size:14px}
+    .skills{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .skill{background:rgba(255,255,255,0.03);padding:8px 10px;border-radius:10px;font-size:13px}
+
+    /* Contact form */
+    form{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+    input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:10px;border-radius:8px;color:var(--text)}
+    textarea{min-height:90px}
+    .small{font-size:13px;color:var(--muted)}
+
+    footer{margin-top:22px;color:var(--muted);font-size:13px;text-align:center}
+
+    /* Responsive */
+    @media (max-width:980px){main{grid-template-columns:1fr} .projects{grid-template-columns:1fr} aside{position:static}}
+
+    /* Light mode support via .light class on body */
+    body.light{
+      --bg:#f6fbff;--card:#ffffff;--text:#0b1220;--muted:#5a6b72;--accent:#0ea5b7;--glass: rgba(11,18,32,0.03);
+      background:linear-gradient(180deg,#f9fcff,#eef7fb);
+    }
+
+    .theme-toggle{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:8px;border-radius:10px;color:var(--muted);cursor:pointer}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="avatar">RI</div>
+        <div>
+          <h1>Rakibul Islam</h1>
+          <p class="lead">Frontend developer • React / JS / CSS</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:12px;align-items:center">
+        <nav>
+          <a href="#projects">Projects</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button class="theme-toggle" id="themeBtn">Light</button>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <div class="hero">
+          <h2>Hi — I'm Rakibul</h2>
+          <p>I'm a frontend developer who builds clean, accessible and responsive web interfaces. Below are a few projects I built using HTML, CSS and JavaScript.</p>
+
+          <div class="cta">
+            <a class="btn" href="#contact">Hire me</a>
+            <a class="ghost" href="#projects">See projects</a>
+          </div>
+
+          <div id="projects" class="projects">
+            <article class="card">
+              <h3 class="proj-title">Portfolio Website</h3>
+              <p class="proj-desc">A simple responsive personal website with dark/light theme toggle and contact form.</p>
+              <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span></div>
+            </article>
+
+            <article class="card">
+              <h3 class="proj-title">Todo App</h3>
+              <p class="proj-desc">A client-side todo app that stores tasks in localStorage with add/edit/delete features.</p>
+              <div class="tags"><span class="tag">JavaScript</span><span class="tag">localStorage</span></div>
+            </article>
+
+            <article class="card">
+              <h3 class="proj-title">Landing Page</h3>
+              <p class="proj-desc">Marketing landing page with responsive layout and a hero CTA.</p>
+              <div class="tags"><span class="tag">Responsive</span><span class="tag">CSS Grid</span></div>
+            </article>
+
+            <article class="card">
+              <h3 class="proj-title">JS Game</h3>
+              <p class="proj-desc">A small browser game made with vanilla JavaScript and canvas.</p>
+              <div class="tags"><span class="tag">Canvas</span><span class="tag">Game</span></div>
+            </article>
+          </div>
+
+          <footer>
+            <div class="small">Tip: open this file in your browser. Edit the text, swap project cards and update skills in the sidebar.</div>
+          </footer>
+        </div>
+      </section>
+
+      <aside>
+        <div class="card card-lg about">
+          <h3 id="about">About me</h3>
+          <p>I'm a frontend developer focused on building accessible, fast and responsive user experiences. I enjoy turning designs into interactive interfaces.</p>
+
+          <div style="margin-top:12px">
+            <strong>Skills</strong>
+            <div class="skills">
+              <span class="skill">HTML</span>
+              <span class="skill">CSS</span>
+              <span class="skill">JavaScript</span>
+              <span class="skill">React</span>
+              <span class="skill">Tailwind</span>
+            </div>
+          </div>
+
+          <div style="margin-top:12px">
+            <strong>Contact</strong>
+            <div class="small" style="margin-top:6px">Email: <a href="mailto:rakibul@example.com" style="color:var(--accent);text-decoration:none">rakibul@example.com</a></div>
+            <div class="small">Location: Dhaka, Bangladesh</div>
+          </div>
+
+          <form id="contact" onsubmit="return handleSubmit(event)">
+            <input id="name" placeholder="Your name" required />
+            <input id="email" type="email" placeholder="Your email" required />
+            <textarea id="message" placeholder="Message..." required></textarea>
+            <button class="btn" type="submit">Send message</button>
+            <div id="formMsg" class="small" style="margin-top:8px;color:var(--muted)"></div>
+          </form>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    // Theme toggle (stores choice in localStorage)
+    const themeBtn = document.getElementById('themeBtn');
+    function applyTheme(theme){
+      if(theme === 'light'){document.body.classList.add('light');themeBtn.textContent='Dark';}
+      else{document.body.classList.remove('light');themeBtn.textContent='Light';}
+    }
+    const saved = localStorage.getItem('theme') || 'dark';
+    applyTheme(saved);
+    themeBtn.addEventListener('click',()=>{
+      const next = document.body.classList.contains('light') ? 'dark' : 'light';
+      applyTheme(next);
+      localStorage.setItem('theme', next);
+    });
+
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        e.preventDefault();
+        const target = document.querySelector(a.getAttribute('href'));
+        if(target) target.scrollIntoView({behavior:'smooth',block:'start'});
+      });
+    });
+
+    // Simple contact form handler — no network, just feedback
+    function handleSubmit(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const msg = document.getElementById('message').value.trim();
+      const out = document.getElementById('formMsg');
+      if(!name||!email||!msg){out.textContent='Fill all fields please.';return false}
+      out.style.color='var(--accent)';
+      out.textContent = `Thanks ${name}! This demo doesn't send messages, but your message is ready: "${msg.substring(0,80)}${msg.length>80? '...':''}"`;
+      // Clear after a short moment
+      setTimeout(()=>{document.getElementById('message').value='';},1000);
+      return false;
+    }
+  </script>
+</body>
+</html>
